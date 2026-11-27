@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang & Checkout Pengiriman Belitung — SawitNusa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Beranda</a> / <span>Keranjang & Checkout</span></div>
+        <h1>Keranjang Pemesanan & Pengiriman Wilayah Belitung</h1>
+        <p>Periksa rincian bibit, pilih kecamatan tujuan pengiriman di Pulau Belitung, dan terbitkan Proforma Invoice resmi SP2B-KS.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items:start;">
+        <!-- Kiri: Daftar Keranjang -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3>1. Daftar Bibit Dipesan</h3>
+            <a href="katalog.html" class="btn btn-outline btn-sm">+ Tambah Varietas</a>
+          </div>
+          <div id="cart-items-container"></div>
+        </div>
+
+        <!-- Kanan: Form Legalitas & Pengiriman -->
+        <form class="card" onsubmit="submitCheckout(event)">
+          <h3 style="margin-bottom:14px;">2. Data Legalitas Kebun & Pengiriman</h3>
+
+          <div class="form-group">
+            <label class="form-label">Nama Pemesan / Ketua Kelompok Tani / Perusahaan *</label>
+            <input type="text" id="cust-name" class="form-control" required placeholder="Contoh: Hendra Wijaya / Poktan Tunas Sawit Badau" />
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label">NIK KTP / NPWP *</label>
+              <input type="text" id="cust-id" class="form-control mono" required placeholder="190201xxxxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">No. WhatsApp Aktif *</label>
+              <input type="text" id="cust-phone" class="form-control mono" required placeholder="0812-71xx-xxxx" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label">Status Legalitas Lahan *</label>
+              <select id="cust-doc" class="form-control">
+                <option value="SHM / Sertifikat Hak Milik">SHM / Sertifikat Hak Milik</option>
+                <option value="SKT Desa / Camat">SKT Desa / Camat</option>
+                <option value="SK CPCL Program PSR Belitung">SK CPCL Program PSR Belitung</option>
+                <option value="HGU / IUP-B Perusahaan">HGU / IUP-B Perusahaan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Luas Lahan Tanam (Ha) *</label>
+              <input type="number" id="cust-area" class="form-control" value="4" min="0.5" step="0.5" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Kecamatan / Zona Pengiriman *</label>
+            <select id="cust-shipping" class="form-control" onchange="renderCheckout()"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Alamat Lengkap Lokasi Kebun / Titik Bongkar *</label>
+            <textarea id="cust-address" class="form-control" rows="2" required placeholder="Contoh: Jl. Raya Badau Km. 14, Desa Cerucuk, Kec. Badau, Kab. Belitung"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Skema Pembayaran Resmi</label>
+            <select id="cust-payment" class="form-control" onchange="renderCheckout()">
+              <option value="LUNAS">Transfer Virtual Account Bank Sumsel Babel / Mandiri (Lunas 100%)</option>
+              <option value="DP50">Kontrak SPJB / Dana PSR — Uang Muka DP 50% (Sisa 50% Sebelum Muat)</option>
+            </select>
+          </div>
+
+          <div style="background:var(--emerald-50); border:1px solid var(--border); border-radius:12px; padding:16px; margin:18px 0;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.9rem;">
+              <span>Subtotal Bibit (<span id="sum-qty">0</span> item):</span>
+              <strong class="mono" id="sum-subtotal">Rp 0</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.9rem;">
+              <span>Ongkos Kirim Armada Belitung:</span>
+              <strong class="mono" id="sum-shipping">Rp 0</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.9rem;">
+              <span>Asuransi Mortalitas & Dokumen SP2B-KS (0,5%):</span>
+              <strong class="mono" id="sum-insurance">Rp 0</strong>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; font-size:1.1rem; color:var(--emerald-900);">
+              <strong>Total Tagihan:</strong>
+              <strong class="mono" id="sum-grand">Rp 0</strong>
+            </div>
+            <div id="dp-note" style="font-size:0.82rem; color:var(--amber-600); font-weight:700; margin-top:6px;"></div>
+          </div>
+
+          <button type="submit" class="btn btn-amber" style="width:100%; padding:13px;">
+            Terbitkan Proforma Invoice Resmi &rarr;
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    initSharedLayout("checkout");
+
+    const shipSelect = document.getElementById("cust-shipping");
+    shipSelect.innerHTML = BELITUNG_SHIPPING.map(s => `
+      <option value="${s.id}">${s.label} — ${formatRupiah(s.fee)}</option>
+    `).join("");
+
+    function changeQty(id, delta) {
+      updateCartQty(id, delta);
+      renderCheckout();
+    }
+
+    function deleteItem(id) {
+      removeFromCart(id);
+      renderCheckout();
+    }
+
+    function renderCheckout() {
+      const { detailedItems, totalQty, subtotal } = getCartSummary();
+      const box = document.getElementById("cart-items-container");
+
+      if (detailedItems.length === 0) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:28px 12px;">
+            <p style="color:var(--slate-600); margin-bottom:14px;">Keranjang bibit Anda masih kosong.</p>
+            <a href="katalog.html" class="btn btn-primary">Pilih Varietas di Katalog</a>
+          </div>
+        `;
+      } else {
+        box.innerHTML = detailedItems.map(item => `
+          <div style="border-bottom:1px solid var(--border); padding:14px 0;">
+            <div style="display:flex; justify-content:space-between; gap:10px;">
+              <div>
+                <strong>${item.name}</strong>
+                <div style="font-size:0.8rem; color:var(--slate-600);">${item.stageLabel} • ${formatRupiah(item.price)}/${item.unit}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteItem('${item.id}')">Hapus</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; gap:4px; align-items:center;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="changeQty('${item.id}', -50)">-50</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="changeQty('${item.id}', -10)">-10</button>
+                <span class="mono" style="padding:0 10px; font-weight:700;">${item.qty.toLocaleString("id-ID")} ${item.unit}</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="changeQty('${item.id}', 10)">+10</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="changeQty('${item.id}', 50)">+50</button>
+              </div>
+              <strong class="mono" style="color:var(--emerald-900);">${formatRupiah(item.lineTotal)}</strong>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const shipObj = BELITUNG_SHIPPING.find(s => s.id === shipSelect.value) || BELITUNG_SHIPPING[0];
+      const shipFee = detailedItems.length > 0 ? shipObj.fee : 0;
+      const insurance = Math.round(subtotal * 0.005);
+      const grandTotal = subtotal + shipFee + insurance;
+
+      document.getElementById("sum-qty").textContent = totalQty.toLocaleString("id-ID");
+      document.getElementById("sum-subtotal").textContent = formatRupiah(subtotal);
+      document.getElementById("sum-shipping").textContent = formatRupiah(shipFee);
+      document.getElementById("sum-insurance").textContent = formatRupiah(insurance);
+      document.getElementById("sum-grand").textContent = formatRupiah(grandTotal);
+
+      const payMode = document.getElementById("cust-payment").value;
+      document.getElementById("dp-note").textContent = (payMode === "DP50" && grandTotal > 0)
+        ? `Termin DP 50% dibayar sekarang: ${formatRupiah(grandTotal / 2)}`
+        : "";
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      const { detailedItems, totalQty, subtotal } = getCartSummary();
+      if (detailedItems.length === 0) {
+        alert("Silakan tambahkan minimal 1 varietas bibit ke keranjang terlebih dahulu.");
+        return;
+      }
+
+      const shipObj = BELITUNG_SHIPPING.find(s => s.id === shipSelect.value) || BELITUNG_SHIPPING[0];
+      const insurance = Math.round(subtotal * 0.005);
+      const grandTotal = subtotal + shipObj.fee + insurance;
+
+      const invoicePayload = {
+        invoiceNo: "INV/SN-BLT/2026/" + Math.floor(10000 + Math.random() * 90000),
+        date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }),
+        customer: {
+          name: document.getElementById("cust-name").value,
+          idNumber: document.getElementById("cust-id").value,
+          phone: document.getElementById("cust-phone").value,
+          docType: document.getElementById("cust-doc").value,
+          area: document.getElementById("cust-area").value,
+          address: document.getElementById("cust-address").value
+        },
+        shipping: shipObj,
+        paymentMode: document.getElementById("cust-payment").value,
+        items: detailedItems,
+        totalQty,
+        subtotal,
+        insurance,
+        grandTotal
+      };
+
+      localStorage.setItem(INVOICE_KEY, JSON.stringify(invoicePayload));
+      window.location.href = "invoice.html";
+    }
+
+    renderCheckout();
+  </script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --emerald-950: #062415;
+  --emerald-900: #0B3B24;
+  --emerald-800: #115132;
+  --emerald-700: #176B43;
+  --emerald-100: #E3F3EA;
+  --emerald-50: #F2F9F5;
+  --ivory: #FAF9F5;
+  --surface: #FFFFFF;
+  --amber-600: #D97706;
+  --amber-500: #F59E0B;
+  --amber-100: #FEF3C7;
+  --slate-900: #0F172A;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-400: #94A3B8;
+  --border: #E2E8E0;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(11, 59, 36, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 59, 36, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--ivory);
+  color: var(--slate-900);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Price Ticker Belitung */
+.price-ticker {
+  background: var(--emerald-950);
+  color: #E2E8E0;
+  font-size: 0.78rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticker-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticker-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ticker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticker-pill strong {
+  color: #FCD34D;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--emerald-900);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #FCD34D;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--emerald-900);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--slate-600);
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background: var(--emerald-50);
+  color: var(--emerald-900);
+}
+
+.nav-link.active {
+  background: var(--emerald-900);
+  color: #FFFFFF;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--amber-600);
+  color: #FFFFFF;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: background 0.2s;
+}
+
+.cart-btn:hover {
+  background: #B45309;
+}
+
+.cart-badge {
+  background: var(--emerald-950);
+  color: #FCD34D;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mobile-toggle {
+  display: none;
+  background: var(--emerald-50);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Main & Sections */
+main {
+  flex: 1;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+.page-header {
+  background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
+  color: #FFFFFF;
+  padding: 40px 0;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #D1FAE5;
+  max-width: 720px;
+  font-size: 0.98rem;
+}
+
+.breadcrumb {
+  font-size: 0.82rem;
+  color: #A7F3D0;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 60%, var(--emerald-800) 100%);
+  color: #FFFFFF;
+  padding: 56px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(252, 211, 77, 0.4);
+  color: #FCD34D;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 2.45rem;
+  line-height: 1.18;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  color: #D1FAE5;
+  font-size: 1.02rem;
+  margin-bottom: 24px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.price-board {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.price-board h3 {
+  font-size: 1rem;
+  color: #FCD34D;
+  margin-bottom: 4px;
+}
+
+.price-board-sub {
+  font-size: 0.78rem;
+  color: #A7F3D0;
+  margin-bottom: 16px;
+}
+
+.price-board-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pb-item {
+  background: rgba(6, 36, 21, 0.65);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pb-label {
+  font-size: 0.74rem;
+  color: #CBD5E1;
+}
+
+.pb-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+/* Grids & Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.badge-emerald {
+  background: var(--emerald-100);
+  color: var(--emerald-900);
+}
+
+.badge-amber {
+  background: var(--amber-100);
+  color: #92400E;
+}
+
+.badge-slate {
+  background: #F1F5F9;
+  color: var(--slate-700);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--emerald-900);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--emerald-800);
+}
+
+.btn-amber {
+  background: var(--amber-600);
+  color: #FFFFFF;
+}
+
+.btn-amber:hover {
+  background: #B45309;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--slate-900);
+}
+
+.btn-outline:hover {
+  background: var(--emerald-50);
+  border-color: var(--emerald-700);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  border-radius: 7px;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--slate-700);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #FFFFFF;
+  color: var(--slate-900);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--emerald-700);
+  box-shadow: 0 0 0 3px rgba(23, 107, 67, 0.12);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--emerald-50);
+  color: var(--emerald-900);
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Variety Card */
+.variety-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.variety-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--emerald-900);
+  margin: 10px 0 4px;
+}
+
+.variety-specs {
+  background: var(--ivory);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 14px 0;
+  font-size: 0.82rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quick-adds {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.quick-adds .btn {
+  flex: 1;
+}
+
+/* Stamp Verification */
+.stamp-verified {
+  border: 3px solid var(--emerald-700);
+  color: var(--emerald-800);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-block;
+  transform: rotate(-2deg);
+  background: var(--emerald-50);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--emerald-950);
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border-left: 4px solid var(--amber-500);
+  box-shadow: var(--shadow-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: all 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+footer {
+  background: var(--emerald-950);
+  color: #CBD5E1;
+  padding: 44px 0 24px;
+  margin-top: 64px;
+  font-size: 0.88rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-title {
+  color: #FFFFFF;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a:hover {
+  color: #FCD34D;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #94A3B8;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid, .grid-3, .grid-4, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .mobile-toggle {
+    display: inline-block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* Print Invoice */
+@media print {
+  .price-ticker, .navbar, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #CBD5E1;
+  }
+}
+/* =========================================================
+   OPTIMASI KHUSUS LAYAR HP ANDROID COMPACT (360px - 600px)
+   Tempelkan kode ini di baris paling bawah css/style.css
+   ========================================================= */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  /* 1. Price Ticker 1 baris bisa digeser (swipe) horizontal */
+  .price-ticker {
+    padding: 6px 0;
+    font-size: 0.74rem;
+  }
+
+  .ticker-inner {
+    flex-wrap: nowrap;
+  }
+
+  .ticker-inner > span.mono {
+    display: none;
+  }
+
+  .ticker-items {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    padding-bottom: 2px;
+  }
+
+  .ticker-items::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ticker-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* 2. Navbar Ringkas Anti-Gepeng di Layar 360px */
+  .nav-inner {
+    height: 60px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-title {
+    font-size: 0.95rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .nav-links {
+    top: 60px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .nav-link {
+    padding: 11px 12px;
+    font-size: 0.92rem;
+  }
+
+  .cart-btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .mobile-toggle {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+
+  /* 3. Hero & Papan Harga Belitung */
+  .hero {
+    padding: 32px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .price-board {
+    padding: 16px;
+  }
+
+  .price-board-grid {
+    gap: 8px;
+  }
+
+  .pb-item {
+    padding: 10px;
+  }
+
+  .pb-val {
+    font-size: 0.9rem;
+  }
+
+  /* 4. Header Halaman, Kartu & Invoice */
+  .page-header {
+    padding: 26px 0;
+  }
+
+  .page-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .section {
+    padding: 28px 0;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  #invoice-sheet {
+    padding: 18px !important;
+  }
+
+  /* 5. Kenyamanan Sentuh (Touch Target) & Anti-Zoom Input Android */
+  .form-control {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 0.78rem;
+  }
+
+  .quick-adds {
+    flex-wrap: wrap;
+  }
+
+  .variety-specs {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    font-size: 0.78rem;
+  }
+
+  /* 6. Notifikasi Toast Full-Width di Bawah Layar HP */
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    text-align: center;
+    font-size: 0.84rem;
+  }
+}

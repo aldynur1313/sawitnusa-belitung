@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Agronomi Varietas — SawitNusa Belitung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a> / <a href="katalog.html">Katalog</a> / <span id="bc-name">Detail Varietas</span>
+        </div>
+        <h1 id="detail-title">Memuat Varietas...</h1>
+        <p id="detail-subtitle"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Quick Switcher Antar Varietas -->
+        <div style="margin-bottom:24px; display:flex; flex-wrap:wrap; gap:8px;" id="variety-switcher"></div>
+
+        <div class="grid-2" id="detail-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    initSharedLayout("katalog");
+
+    const params = new URLSearchParams(window.location.search);
+    const currentId = params.get("id") || "ppks-yangambi";
+    const v = VARIETIES.find(item => item.id === currentId) || VARIETIES[0];
+
+    document.getElementById("bc-name").textContent = v.name;
+    document.getElementById("detail-title").textContent = v.name;
+    document.getElementById("detail-subtitle").textContent = `${v.producer} • ${v.stageLabel} • Nomor Lot: ${v.lot}`;
+
+    document.getElementById("variety-switcher").innerHTML = VARIETIES.map(item => `
+      <a href="detail.html?id=${item.id}" class="btn btn-sm ${item.id === v.id ? 'btn-primary' : 'btn-outline'}">${item.name}</a>
+    `).join("");
+
+    document.getElementById("detail-content").innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <span class="badge badge-emerald">${v.stageLabel}</span>
+          <span class="mono" style="font-size:0.82rem; color:var(--slate-600);">SP2B-KS: ${v.sp2bks}</span>
+        </div>
+
+        <div style="background:var(--emerald-50); border:1px solid var(--border); border-radius:12px; padding:20px; text-align:center; margin-bottom:20px;">
+          <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+            <rect x="20" y="42" width="24" height="16" rx="3" fill="#0B3B24"/>
+            <path d="M32 42V22" stroke="#176B43" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 26C24 18 14 20 10 26C17 26 24 27 32 30Z" fill="#176B43"/>
+            <path d="M32 26C40 18 50 20 54 26C47 26 40 27 32 30Z" fill="#176B43"/>
+            <path d="M32 22C26 12 18 10 12 14C19 16 25 19 32 24Z" fill="#115132"/>
+            <path d="M32 22C38 12 46 10 52 14C45 16 39 19 32 24Z" fill="#115132"/>
+          </svg>
+          <div style="font-weight:700; color:var(--emerald-900); margin-top:8px;">Standar Mutu Bibit Siap Salur BPSB Babel</div>
+          <div style="font-size:0.82rem; color:var(--slate-600);">Bebas hama kumbang tanduk (Oryctes) & penyakit tajuk (Crown Disease)</div>
+        </div>
+
+        <h3 style="margin-bottom:10px;">Tabel Parameter Agronomi</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Produsen Resmi</th><td>${v.producer}</td></tr>
+            <tr><th>Potensi Produksi TBS</th><td><strong>${v.tbsPotency} Ton / Ha / Tahun</strong></td></tr>
+            <tr><th>Potensi Produksi CPO</th><td><strong>${v.cpoPotency} Ton / Ha / Tahun</strong></td></tr>
+            <tr><th>Rendemen Minyak (OER)</th><td>${v.oilExtraction}</td></tr>
+            <tr><th>Umur Mulai Panen</th><td>${v.harvestAge} setelah tanam lapangan</td></tr>
+            <tr><th>Laju Pertumbuhan Tinggi</th><td>${v.heightGrowth}</td></tr>
+            <tr><th>Rekomendasi Kerapatan</th><td>${v.spacing}</td></tr>
+            <tr><th>Kesesuaian Lahan</th><td>${v.landType}</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:24px;">
+          <div style="font-size:0.85rem; color:var(--slate-600); font-weight:700;">Harga Resmi Penangkaran Tanjung Pandan</div>
+          <div class="variety-price" style="font-size:1.8rem;">${formatRupiah(v.price)} <span style="font-size:0.9rem; font-weight:500;">/ ${v.unit}</span></div>
+          <p style="font-size:0.84rem; color:var(--slate-600); margin-bottom:16px;">Sudah termasuk label sertifikat biru asli dan dokumen jalan SP2B-KS.</p>
+
+          <div class="form-group">
+            <label class="form-label">Jumlah Pemesanan (${v.unit}) — Minimal ${v.minOrder} ${v.unit}</label>
+            <input type="number" id="order-qty" class="form-control" value="${v.minOrder}" min="${v.minOrder}" step="10" oninput="updateMiniTotal()" />
+          </div>
+
+          <div style="background:var(--ivory); padding:14px; border-radius:10px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600;">Estimasi Subtotal Bibit:</span>
+            <span id="mini-subtotal" class="mono" style="font-size:1.2rem; font-weight:700; color:var(--emerald-900);">${formatRupiah(v.price * v.minOrder)}</span>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="handleDetailAdd(false)">+ Tambah ke Keranjang</button>
+            <button class="btn btn-amber" style="flex:1;" onclick="handleDetailAdd(true)">Pesan & Checkout &rarr;</button>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--amber-100); border-color:#FCD34D;">
+          <h4 style="color:#92400E; margin-bottom:8px;">Rekomendasi Agronomi Khusus Tanah Belitung</h4>
+          <p style="font-size:0.9rem; color:#78350F;">${v.fertilizerNote}</p>
+        </div>
+      </div>
+    `;
+
+    function updateMiniTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById("order-qty").value) || v.minOrder);
+      document.getElementById("mini-subtotal").textContent = formatRupiah(qty * v.price);
+    }
+
+    function handleDetailAdd(goCheckout) {
+      const qty = Math.max(v.minOrder, parseInt(document.getElementById("order-qty").value) || v.minOrder);
+      addToCart(v.id, qty);
+      if (goCheckout) {
+        window.location.href = "checkout.html";
+      }
+    }
+  </script>
+</body>
+</html>

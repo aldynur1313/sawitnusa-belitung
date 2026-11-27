@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proforma Invoice Resmi — SawitNusa Belitung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section class="section">
+      <div class="container" style="max-width:920px;">
+        <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+          <a href="checkout.html" class="btn btn-outline">&larr; Kembali ke Checkout</a>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" onclick="copyInvoiceSummary()">Salin Ringkasan Order</button>
+            <button class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+
+        <div class="card" id="invoice-sheet" style="padding:36px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    initSharedLayout("invoice");
+
+    function loadInvoiceData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(INVOICE_KEY));
+        if (saved && saved.items && saved.items.length > 0) return saved;
+      } catch {}
+
+      // Fallback contoh jika halaman dibuka langsung sebelum checkout
+      const sampleVar = VARIETIES[0];
+      const qty = 600;
+      const subtotal = sampleVar.price * qty;
+      const shipping = BELITUNG_SHIPPING[0];
+      const insurance = Math.round(subtotal * 0.005);
+      return {
+        invoiceNo: "INV/SN-BLT/2026/88412",
+        date: "28 November 2026",
+        customer: {
+          name: "Poktan Tunas Sawit Sejahtera (Contoh)",
+          idNumber: "1902012408850003",
+          phone: "0812-7188-4410",
+          docType: "SK CPCL Program PSR Belitung",
+          area: "4",
+          address: "Jl. Raya Badau Km. 14, Kec. Badau, Kab. Belitung"
+        },
+        shipping,
+        paymentMode: "LUNAS",
+        items: [{ ...sampleVar, qty, lineTotal: subtotal }],
+        totalQty: qty,
+        subtotal,
+        insurance,
+        grandTotal: subtotal + shipping.fee + insurance
+      };
+    }
+
+    const inv = loadInvoiceData();
+
+    document.getElementById("invoice-sheet").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; border-bottom:2px solid var(--emerald-900); padding-bottom:20px; margin-bottom:24px;">
+        <div>
+          <div style="font-size:1.35rem; font-weight:800; color:var(--emerald-900);">PT SAWITNUSA AGRITECH BELITUNG</div>
+          <div style="font-size:0.84rem; color:var(--slate-600);">Penangkar & Penyalur Resmi Benih Kelapa Sawit Bersertifikat SP2B-KS</div>
+          <div style="font-size:0.82rem; color:var(--slate-600); margin-top:4px;">Jl. Jend. Sudirman Km. 7, Tanjung Pandan, Kab. Belitung 33411 • Izin: 503/IUP-B/DPMPTSP-BLT/2026</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-emerald" style="margin-bottom:6px;">PROFORMA INVOICE RESMI</span>
+          <div class="mono" style="font-weight:700; font-size:1rem;">${inv.invoiceNo}</div>
+          <div style="font-size:0.82rem; color:var(--slate-600);">Tanggal: ${inv.date}</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px; background:var(--ivory); padding:16px; border-radius:10px;">
+        <div>
+          <div style="font-size:0.78rem; font-weight:700; color:var(--slate-600); text-transform:uppercase;">Ditagihkan Kepada:</div>
+          <div style="font-weight:800; font-size:1rem; margin-top:4px;">${inv.customer.name}</div>
+          <div style="font-size:0.85rem;">NIK/NPWP: <span class="mono">${inv.customer.idNumber}</span></div>
+          <div style="font-size:0.85rem;">WhatsApp: <span class="mono">${inv.customer.phone}</span></div>
+          <div style="font-size:0.85rem;">Legalitas: ${inv.customer.docType} (${inv.customer.area} Ha)</div>
+        </div>
+        <div>
+          <div style="font-size:0.78rem; font-weight:700; color:var(--slate-600); text-transform:uppercase;">Tujuan Pengiriman Armada:</div>
+          <div style="font-weight:700; margin-top:4px;">${inv.shipping.label}</div>
+          <div style="font-size:0.85rem; color:var(--slate-700);">${inv.customer.address}</div>
+          <div style="font-size:0.82rem; color:var(--emerald-800); font-weight:600; margin-top:4px;">Estimasi Tiba: ${inv.shipping.eta}</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Varietas & Nomor Lot</th>
+              <th>Tahap Tumbuh</th>
+              <th>Kuantitas</th>
+              <th>Harga Satuan</th>
+              <th>Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${inv.items.map(it => `
+              <tr>
+                <td>
+                  <strong>${it.name}</strong><br/>
+                  <span class="mono" style="font-size:0.78rem; color:var(--slate-600);">Lot: ${it.lot}</span>
+                </td>
+                <td>${it.stageLabel}</td>
+                <td class="mono">${it.qty.toLocaleString("id-ID")} ${it.unit}</td>
+                <td class="mono">${formatRupiah(it.price)}</td>
+                <td class="mono" style="font-weight:700;">${formatRupiah(it.lineTotal)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-bottom:24px;">
+        <div style="width:100%; max-width:380px;">
+          <div style="display:flex; justify-content:space-between; padding:6px 0; font-size:0.9rem;">
+            <span>Subtotal Bibit (${inv.totalQty.toLocaleString("id-ID")} item):</span>
+            <span class="mono">${formatRupiah(inv.subtotal)}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; font-size:0.9rem;">
+            <span>Ongkos Kirim Armada Belitung:</span>
+            <span class="mono">${formatRupiah(inv.shipping.fee)}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; font-size:0.9rem;">
+            <span>Asuransi Mortalitas & SP2B-KS (0,5%):</span>
+            <span class="mono">${formatRupiah(inv.insurance)}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-top:2px solid var(--emerald-900); font-size:1.1rem; font-weight:800; color:var(--emerald-900);">
+            <span>TOTAL TAGIHAN:</span>
+            <span class="mono">${formatRupiah(inv.grandTotal)}</span>
+          </div>
+          ${inv.paymentMode === "DP50" ? `
+            <div style="background:var(--amber-100); padding:10px; border-radius:8px; font-size:0.84rem; color:#92400E; font-weight:700;">
+              Termin Kontrak SPJB DP 50%: ${formatRupiah(inv.grandTotal / 2)}<br/>
+              Sisa Pelunasan 50% Sebelum Muat: ${formatRupiah(inv.grandTotal / 2)}
+            </div>
+          ` : ""}
+        </div>
+      </div>
+
+      <div class="grid-2" style="border-top:1px solid var(--border); padding-top:18px; font-size:0.84rem;">
+        <div>
+          <strong>Rekening Resmi Escrow / Perusahaan:</strong>
+          <p style="margin-top:4px; color:var(--slate-700);">
+            Bank Sumsel Babel Cabang Tanjung Pandan<br/>
+            No. Rek: <span class="mono"><strong>144-09-88412-0</strong></span><br/>
+            a.n. <strong>PT SawitNusa Agritech Belitung</strong>
+          </p>
+        </div>
+        <div style="text-align:right;">
+          <div>Tanjung Pandan, ${inv.date}</div>
+          <div style="margin:14px 0;"><span class="stamp-verified">DOKUMEN SAH • SP2B-KS READY</span></div>
+          <div style="font-weight:700;">Kepala Divisi Pemasaran & Sertifikasi</div>
+        </div>
+      </div>
+    `;
+
+    function copyInvoiceSummary() {
+      const lines = [
+        `*PROFORMA INVOICE SAWITNUSA BELITUNG*`,
+        `No: ${inv.invoiceNo}`,
+        `Pemesan: ${inv.customer.name} (${inv.customer.area} Ha)`,
+        `Tujuan: ${inv.shipping.label}`,
+        ...inv.items.map(i => `- ${i.name} (${i.qty} ${i.unit}): ${formatRupiah(i.lineTotal)}`),
+        `Ongkir + Asuransi: ${formatRupiah(inv.shipping.fee + inv.insurance)}`,
+        `*Total Tagihan: ${formatRupiah(inv.grandTotal)}*`
+      ].join("\n");
+      navigator.clipboard.writeText(lines);
+      showToast("Ringkasan Proforma Invoice berhasil disalin ke clipboard!");
+    }
+  </script>
+</body>
+</html>
